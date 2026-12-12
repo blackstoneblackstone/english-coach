@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "english-coach",
+  "displayName": "English Coach",
+  "version": "1.0.0",
+  "description": "Persistent side panel for real-time English grammar correction (everyday US/UK-friendly American English), Mistake Book tracking, 👍/😢 feedback, and Pinyin-to-English translation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "I very like this movie, what do you think?",
+    "wo xiang qu chi dian dongxi, ni yao yiqi ma",
+    "打开 English Coach 面板"
+  ],
+  "author": {
+    "name": "blackstoneblackstone",
+    "url": "https://github.com/blackstoneblackstone"
+  },
+  "homepage": "https://github.com/blackstoneblackstone/english-coach",
+  "repository": "https://github.com/blackstoneblackstone/english-coach",
+  "license": "MIT",
+  "keywords": [
+    "english",
+    "grammar",
+    "pinyin",
+    "mistake-book",
+    "coach",
+    "mcp-app"
+  ]
+}
