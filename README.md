@@ -29,6 +29,12 @@
 - **自动错题本**：做错的句子自动进入 `😢 错题本`，复习后可一键点 **已掌握** 归档。
 - **零外部 API Key**：完全复用 Antigravity 自身能力，本地内置单文件 Node.js MCP Server 即可运行。
 
+## 效果演示
+
+[![English Coach 真实使用场景演示](https://github.com/blackstoneblackstone/english-coach/releases/download/v1.0.0/english-coach-demo.gif)](https://github.com/blackstoneblackstone/english-coach/releases/download/v1.0.0/english-coach-demo.mp4)
+
+> 🎬 点击上方动图观看 / 下载 **[1080p 有声完整演示视频（MP4）](https://github.com/blackstoneblackstone/english-coach/releases/download/v1.0.0/english-coach-demo.mp4)**（展示工作英文纠错入错题本、卡壳打拼音秒翻与一键复制、说对点赞 👍 及错题本点「已掌握」🎉 全流程）。
+
 ## 功能与视觉图例
 
 | 状态 | 表情徽章 | 卡片配色 | 展示内容 |
