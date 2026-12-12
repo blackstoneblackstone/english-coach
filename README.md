@@ -1,89 +1,90 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="English Coach logo" width="80" height="80" />
+  <img src="assets/logo.svg" alt="English Coach 图标" width="80" height="80" />
 </p>
 
 <h1 align="center">English Coach</h1>
 
 <p align="center">
-  A persistent Antigravity side panel &amp; MCP App plugin for silent English grammar correction, Mistake Book tracking, and Pinyin-to-English translation — driven straight from your main chat.
+  常驻 Antigravity 侧边栏的英语纠错错题本与拼音翻译面板插件 —— 直接在主输入框聊天，纠错与地道美式表达静默同步到右侧面板。
 </p>
 
 <p align="center">
   <a href="https://antigravity.google/docs/mcp-apps"><img src="https://img.shields.io/badge/Antigravity_App-v2.34%2B-2563EB?style=flat-square" alt="Antigravity App v2.34+" /></a>
-  <a href="https://modelcontextprotocol.io/extensions/apps/overview"><img src="https://img.shields.io/badge/Protocol-MCP_App-10B981?style=flat-square" alt="MCP App" /></a>
-  <img src="https://img.shields.io/badge/API_Keys-Zero_Required-7C3AED?style=flat-square" alt="Zero API Keys" />
-  <img src="https://img.shields.io/badge/License-MIT-0F172A?style=flat-square" alt="License: MIT" />
+  <a href="https://modelcontextprotocol.io/extensions/apps/overview"><img src="https://img.shields.io/badge/协议-MCP_App-10B981?style=flat-square" alt="MCP App" /></a>
+  <img src="https://img.shields.io/badge/API_Key-零配置_零外部调用-7C3AED?style=flat-square" alt="零外部 API Key" />
+  <img src="https://img.shields.io/badge/License-MIT-0F172A?style=flat-square" alt="MIT 开源协议" />
 </p>
 
 ---
 
-## Overview
+## 简介
 
-**English Coach** turns your Antigravity main chat into a distraction-free English & Pinyin practice space. Instead of cluttering the conversation with grammar explanations, the agent silently logs every check into a persistent side panel (`aux_pane`) or full-page view (`global`):
+**English Coach** 让你可以直接在 Antigravity 主对话框里练习英语、发拼音，而不被长篇大论的语法讲解打断聊天节奏：
 
-- **Natural US/UK-friendly American English** — every correction or translation highlights the single most natural everyday spoken American English expression that both American and British speakers immediately understand.
-- **Unmistakable visual feedback** — emoji badges (`👍` / `😢` / `🎉` / `🌐`) paired with color-coded blocks let you spot errors and good phrasing at a glance.
-- **Automatic Mistake Book (`😢 错题本`)** — mistakes are collected automatically so you can review them later and mark items as mastered (`已掌握`).
-- **Zero external API keys** — powered by the Antigravity agent itself and a self-contained local Node.js MCP server.
+- **美式优先、英美通用**：每次纠错或翻译，都会给出美国人和英国人都能秒懂、地道自然的美式日常口语表达。
+- **不刷屏主对话**：语法纠错、拼音翻译与解析只静默同步到右侧常驻面板（`aux_pane`）或全屏视图（`global`），主对话继续自然交流。
+- **表情反馈 + 色彩区分**：用 **👍 / 😢 / 🎉 / 🌐** 和红、绿、琥珀、紫高对比色块，一眼分清哪里写错了、哪句是正确地道表达。
+- **自动错题本**：做错的句子自动进入 `😢 错题本`，复习后可一键点 **已掌握** 归档。
+- **零外部 API Key**：完全复用 Antigravity 自身能力，本地内置单文件 Node.js MCP Server 即可运行。
 
-## Features & Visual Legend
+## 功能与视觉图例
 
-| State | Badge | Card Theme | What Gets Highlighted |
+| 状态 | 表情徽章 | 卡片配色 | 展示内容 |
 | --- | --- | --- | --- |
-| **Correct English** | `👍` | Emerald Green | Green recommended/natural expression + short Chinese note |
-| **English Mistake** | `😢` | Coral Rose | Rose-red erroneous original + green corrected US expression + amber note (auto-saved to `😢 错题本`) |
-| **Mastered Mistake** | `🎉` | Calm Teal | Marked via one-click `已掌握`; stays in `全部` and can be restored with `放回` |
-| **Pinyin Input** | `🌐` | Violet | Original Pinyin + green everyday US English translation + amber Chinese meaning |
+| **英语说对了** | `👍` | 翠绿 | 绿色高亮推荐地道表达 + 一句中文说明 |
+| **英语有误** | `😢` | 珊瑚红 | 红色标注原句问题 + 绿色正确美式表达 + 琥珀色中文解析（自动收进 `😢 错题本`） |
+| **已掌握错题** | `🎉` | 青绿 | 点击 **已掌握** 后自动移出未掌握错题本，保留在 `全部` 中（可点 **放回** 恢复） |
+| **拼音翻译** | `🌐` | 紫罗兰 | 原拼音 + 绿色地道美式英文 + 琥珀色对应中文 |
 
-Additional panel controls:
-- **Two-tab view**: switch between `全部` and `😢 错题本`.
-- **One-click copy** on any recommended expression.
-- **Local persistence**: stores up to 200 entries in `${PLUGIN_DATA}/history.json` with single-item delete (`×`) and two-step confirm clear (`清空`).
-- **Theme-aware**: adapts cleanly to Antigravity Light and Dark themes.
+面板同时支持：
+- **双标签切换**：在 `全部` 与 `😢 错题本` 之间快速切换。
+- **一键复制**：点击卡片右上角 `复制` 即可复制推荐表达。
+- **本地持久化**：最近 200 条记录保存在 `${PLUGIN_DATA}/history.json`，支持单条删除（`×`）与二次确认清空（`清空`）。
+- **浅色 / 深色自适应**：自动跟随 Antigravity 主题切换。
 
-## Installation
+## 安装方式
 
-### From GitHub (Recommended)
+### 从 GitHub 安装（推荐）
 
 ```bash
 agy plugin install https://github.com/blackstoneblackstone/english-coach
 ```
 
-### From Local Folder or `.zip`
+### 从本地目录或 `.zip` 离线包安装
 
 ```bash
 agy plugin install ./english-coach
-# or
+# 或
 agy plugin install ./english-coach.zip
 ```
 
-### Verify Installation
+### 验证安装
 
 ```bash
 agy plugin list
 agy plugin validate --strict https://github.com/blackstoneblackstone/english-coach
 ```
 
-> **Requirements**: Antigravity App `v2.34.0+` (uses Antigravity's bundled Node.js runtime; no `npm install` or external credentials required).
+> **运行要求**：Antigravity App `v2.34.0+`（直接调用 Antigravity 内置 Node.js 运行时，无需 `npm install` 或配置任何外部密钥）。
 
-## Quick Start
+## 快速上手
 
-### 1. Open & Pin the Panel
+### 1. 打开并固定侧边栏面板
 
-1. In Antigravity App, open **Overview → Plugins → English Coach** (or open **Plugins** in the left sidebar for the full-page view).
-2. Right-click the **English Coach** tab on the right and choose **Pin Tab** to keep it pinned.
-3. Toggle the side panel anytime with `Cmd+Shift+B` (macOS) or `Ctrl+Shift+B` (Windows/Linux).
+1. 在 Antigravity App 中打开 **Overview → Plugins → English Coach**（也可在左侧导航栏 **Plugins** 打开全屏视图）。
+2. 右键点击右侧的 **English Coach** 标签页，选择 **Pin Tab** 即可固定常驻。
+3. 随时可用快捷键 `Cmd+Shift+B`（macOS）或 `Ctrl+Shift+B`（Windows / Linux）展开或收起右侧面板。
 
-### 2. Practice in Chat
+### 2. 在对话中使用
 
-- Invoke `/english-coach` in any workspace, or click one of the starter prompts on the plugin detail page:
-  - **English check**: `I very like this movie, what do you think?`
-  - **Pinyin translation**: `wo xiang qu chi dian dongxi, ni yao yiqi ma`
-  - **Open panel**: `打开 English Coach 面板`
+在任意工作区中通过 `/english-coach` 触发，或直接发送：
+- **英文练习**：`I very like this movie, what do you think?`
+- **拼音翻译**：`wo xiang qu chi dian dongxi, ni yao yiqi ma`
+- **打开面板**：`打开 English Coach 面板`
 
-### 3. Optional: Auto-Log in a Dedicated English Workspace
+### 3. 可选：在专属英语目录自动静默记录
 
-If you keep a dedicated folder for practicing English (for example, `~/english`), add an `AGENTS.md` file there so every English or Pinyin message updates the panel automatically without having to type `/english-coach`:
+如果你有一个专门用来练英语的文件夹（例如 `~/english`），可以在该目录下放一个 `AGENTS.md`，之后每次发英文或拼音都会自动记入右侧面板，无需每次手动输入 `/english-coach`：
 
 ```markdown
 # English Coach Workspace Rule
@@ -105,32 +106,32 @@ In this workspace, **ONLY the right-side English Coach panel** (`english-coach_c
 - Normal Chinese instructions or questions about files, code, or Antigravity: answer normally without calling `english_coach`.
 ```
 
-## How It Works & Privacy
+## 工作原理与隐私说明
 
-- **100% Local Execution**: Runs as a local `stdio` MCP server (`dist/server.mjs`) serving a single-file, zero-dependency HTML view (`ui://english-coach/panel.html`).
-- **Two Scoped Tools**:
-  - `english_coach` — model-callable tool with `aux_pane` and `global` entrypoints (`{}` opens/refreshes the panel; passing `{ type, isCorrect, original, best, note }` logs an entry).
-  - `coach_manage` — `visibility: ["app"]` helper used only by the panel UI (`list`, `toggle_mastered`, `delete`, `clear`).
-- **Zero Network Calls & Zero Telemetry**: Your practice history is stored solely on disk at `${PLUGIN_DATA}/history.json` (capped at 200 entries).
+- **100% 本地运行**：以本地 `stdio` MCP Server（`dist/server.mjs`）运行，提供零外网依赖的单文件 HTML 视图（`ui://english-coach/panel.html`）。
+- **两个职责清晰的 Tool**：
+  - `english_coach`：带 `aux_pane` 和 `global` 入口的模型工具（空参 `{}` 用于打开/刷新面板；传入 `{ type, isCorrect, original, best, note }` 记录一条内容）。
+  - `coach_manage`：仅面板内部可见（`visibility: ["app"]`）的管理工具，负责 `list`、`toggle_mastered`、`delete`、`clear`。
+- **零网络请求、零统计上报**：所有记录仅保存在本地磁盘 `${PLUGIN_DATA}/history.json`（上限 200 条）。
 
-## Plugin Layout
+## 插件目录结构
 
 ```text
 english-coach/
-├── plugin.json                 # Antigravity plugin manifest
-├── mcp_config.json             # Stdio MCP server definition (${PLUGIN_ROOT} / ${PLUGIN_DATA})
-├── README.md                   # Documentation & Marketplace overview
-├── LICENSE                     # MIT License
+├── plugin.json                 # Antigravity 插件清单
+├── mcp_config.json             # 本地 stdio MCP Server 配置（${PLUGIN_ROOT} / ${PLUGIN_DATA}）
+├── README.md                   # 项目说明文档
+├── LICENSE                     # MIT 开源许可证
 ├── assets/
-│   └── logo.svg                # 1:1 vector icon
+│   └── logo.svg                # 1:1 矢量图标
 ├── dist/
-│   ├── server.mjs              # Bundled MCP server
-│   └── app.html                # Self-contained single-file MCP App UI
+│   ├── server.mjs              # 打包后的单文件 MCP Server
+│   └── app.html                # 打包后的单文件交互面板 UI
 └── skills/
     └── english-coach/
-        └── SKILL.md            # /english-coach skill workflow
+        └── SKILL.md            # /english-coach Skill 工作流
 ```
 
-## License
+## 开源协议
 
-Released under the [MIT License](https://opensource.org/licenses/MIT) by **Blackstone**.
+基于 [MIT License](https://opensource.org/licenses/MIT) 开源，作者 **Blackstone**。
